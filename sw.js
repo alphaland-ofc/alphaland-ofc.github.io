@@ -1,5 +1,10 @@
-const CACHE = "alphaland-v1";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const CACHE = "alphaland-v2";
+const FILES = [
+  "./", "index.html", "manifest.webmanifest",
+  "icon-192.png", "icon-512.png", "apple-touch-icon.png",
+  "img/hero.jpg", "img/coco.jpg", "img/maracuja.jpg", "img/melancia.jpg",
+  "img/maca-verde.jpg", "img/morango.jpg", "img/cubos.jpg"
+];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

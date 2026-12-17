@@ -13,81 +13,163 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Alphaland">
+<link rel="preload" as="image" href="img/hero.jpg">
 <style>
-:root{--navy:#062a4d;--navy2:#0a3d6b;--ice:#38bdf8;--ice2:#bae6fd;--white:#fff;--ink:#0f2438;--muted:#5b7186;--line:#dbe9f5;--green:#22c55e;--green2:#16a34a;--amber:#f59e0b;--radius:18px}
+:root{
+  --navy:#062a4d;--navy2:#0a3d6b;--deep:#041c33;--ice:#38bdf8;--ice2:#bae6fd;
+  --ink:#102a40;--muted:#5d7285;--line:#dde9f3;--bg:#eef5fb;--card:#ffffff;
+  --green:#1faa53;--green2:#14803e;--amber:#f5a623;--radius:20px;
+  --shadow:0 10px 30px rgba(6,42,77,.10);--shadow-sm:0 4px 16px rgba(6,42,77,.08);
+}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#eaf4fc;color:var(--ink);padding-bottom:110px}
-header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,#0e5a8a 100%);color:#fff;padding:28px 18px 22px;text-align:center;position:relative;overflow:hidden}
-header::after{content:"";position:absolute;inset:auto -40px -70px -40px;height:120px;background:radial-gradient(ellipse at center,rgba(56,189,248,.45),transparent 70%)}
-.logo{width:92px;height:92px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(180deg,#0b4a7d,#062a4d);border:3px solid var(--ice2);display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;z-index:1;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-h1{font-size:34px;letter-spacing:3px;font-weight:900;position:relative;z-index:1}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:118px;line-height:1.45}
+img{display:block;max-width:100%}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--deep)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 42%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,28,51,.62) 0%,rgba(4,28,51,.28) 38%,rgba(4,28,51,.86) 100%)}
+.hero-in{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:34px 20px 30px;text-align:center}
+.logo{width:88px;height:88px;border-radius:50%;margin:0 auto 14px;border:3px solid rgba(186,230,253,.9);box-shadow:0 14px 34px rgba(0,0,0,.45);object-fit:cover}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:3.5px;text-transform:uppercase;color:var(--ice2)}
+h1{font-size:clamp(36px,9vw,54px);font-weight:900;letter-spacing:4px;line-height:1.05;margin-top:4px;text-shadow:0 4px 24px rgba(0,0,0,.5)}
 h1 span{color:var(--ice)}
-.tag{margin-top:4px;font-size:15px;color:var(--ice2);position:relative;z-index:1}
-.units{margin-top:10px;font-size:13px;color:#dbeafe;position:relative;z-index:1}
-#installBtn{display:none;margin:16px auto 0;position:relative;z-index:1;background:var(--amber);color:#1c1206;border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.tagline{margin:10px auto 0;max-width:480px;font-size:16.5px;color:#e6f3fd}
+.tagline b{color:#fff}
+.units{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:16px;padding:8px 16px;border:1px solid rgba(186,230,253,.45);border-radius:999px;background:rgba(4,28,51,.45);backdrop-filter:blur(6px);font-size:13px;font-weight:700;color:#dbeafe}
+.units svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+#installBtn{display:none;margin:18px auto 0;align-items:center;gap:9px;background:linear-gradient(180deg,#ffb62e,#f59e0b);color:#241503;border:0;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 12px 26px rgba(0,0,0,.4);font-family:inherit}
+#installBtn svg{width:19px;height:19px}
 #installBtn:active{transform:scale(.98)}
+
 .test{background:#fff7e6;border-bottom:2px dashed var(--amber);color:#8a5a00;text-align:center;font-size:13px;font-weight:700;padding:9px 14px}
-main{max-width:560px;margin:0 auto;padding:18px 14px 0}
-h2{font-size:19px;margin:20px 4px 4px;color:var(--navy)}
-.sub{font-size:13.5px;color:var(--muted);margin:0 4px 12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:13px;box-shadow:0 3px 12px rgba(6,42,77,.06)}
-.dot{width:52px;height:52px;border-radius:14px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;font-size:27px}
-.info{flex:1;min-width:0}
-.name{font-weight:800;font-size:16.5px}
-.desc{font-size:13px;color:var(--muted);margin-top:1px}
-.price{font-weight:900;color:var(--navy2);margin-top:4px;font-size:15.5px}
-.qty{display:flex;align-items:center;gap:9px}
-.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ice);background:#fff;color:var(--navy2);font-size:22px;font-weight:900;cursor:pointer;line-height:1}
-.qty button.plus{background:var(--ice);color:#fff}
-.qty button:active{transform:scale(.93)}
-.qty b{min-width:26px;text-align:center;font-size:17px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 3px 12px rgba(6,42,77,.06)}
-label{display:block;font-size:13.5px;font-weight:800;color:var(--navy);margin:14px 0 6px}
+
+/* ---------- SELOS ---------- */
+.trust{max-width:880px;margin:0 auto;padding:16px 14px 2px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 8px;text-align:center;box-shadow:var(--shadow-sm)}
+.trust svg{width:24px;height:24px;margin:0 auto 6px;color:var(--navy2)}
+.trust b{display:block;font-size:12.5px;color:var(--navy);line-height:1.3}
+.trust small{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.3}
+
+/* ---------- CONTEÚDO ---------- */
+main{max-width:880px;margin:0 auto;padding:6px 14px 0}
+.sec-head{margin:30px 2px 14px}
+.kicker{font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:#0284c7}
+h2{font-size:25px;font-weight:900;color:var(--navy);letter-spacing:-.3px;margin-top:2px}
+.sub{font-size:14.5px;color:var(--muted);margin-top:4px;max-width:560px}
+
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.card-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--navy)}
+.card-photo img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:12px;left:12px;background:rgba(4,28,51,.78);backdrop-filter:blur(4px);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.badge.new{background:linear-gradient(180deg,#f43f5e,#e11d48)}
+.card-body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.name{font-weight:900;font-size:18px;color:var(--navy);letter-spacing:-.2px}
+.desc{font-size:13.5px;color:var(--muted);margin-top:3px;flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.price{font-weight:900;color:var(--navy2);font-size:21px;letter-spacing:-.3px}
+.price small{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.4px}
+.qty{display:flex;align-items:center;gap:4px;background:#f0f7fd;border:1.5px solid var(--line);border-radius:999px;padding:4px}
+.qty button{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--navy2);font-size:22px;font-weight:900;cursor:pointer;line-height:1;box-shadow:0 2px 8px rgba(6,42,77,.12);font-family:inherit}
+.qty button.plus{background:linear-gradient(180deg,#0ea5e9,#0284c7);color:#fff}
+.qty button:active{transform:scale(.92)}
+.qty b{min-width:30px;text-align:center;font-size:17px;color:var(--navy)}
+.card.in-cart{border-color:var(--ice);box-shadow:0 0 0 2px rgba(56,189,248,.45),var(--shadow)}
+
+/* ---------- FORMULÁRIO / RESUMO ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+label{display:block;font-size:13px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:var(--navy);margin:18px 0 7px}
 label:first-child{margin-top:0}
-input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#f8fcff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--ice);border-color:var(--ice)}
+input,select,textarea{width:100%;padding:14px;border:1.5px solid var(--line);border-radius:13px;font-size:16px;font-family:inherit;background:#f8fcff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ice);border-color:var(--ice);background:#fff}
 .seg{display:flex;gap:8px}
-.seg button{flex:1;padding:13px 6px;border-radius:12px;border:1.5px solid var(--line);background:#f8fcff;font-size:15px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit}
-.seg button.on{background:var(--navy2);border-color:var(--navy2);color:#fff}
-.summary{font-size:15px;line-height:1.9}
-.summary .row{display:flex;justify-content:space-between}
-.summary .total{font-size:19px;font-weight:900;color:var(--navy);border-top:1.5px dashed var(--line);margin-top:6px;padding-top:8px}
-.empty{color:var(--muted);font-size:14.5px;text-align:center;padding:8px 0}
-.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:10}
-.bar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.seg button{flex:1;padding:14px 6px;border-radius:13px;border:1.5px solid var(--line);background:#f8fcff;font-size:15px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit}
+.seg button.on{background:linear-gradient(180deg,var(--navy2),var(--navy));border-color:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(6,42,77,.25)}
+.summary{font-size:15px;line-height:2}
+.summary .row{display:flex;justify-content:space-between;gap:14px}
+.summary .row span:last-child{font-weight:700;white-space:nowrap}
+.summary .total{font-size:20px;font-weight:900;color:var(--navy);border-top:1.5px dashed var(--line);margin-top:8px;padding-top:10px}
+.empty{color:var(--muted);font-size:14.5px;text-align:center;padding:10px 0;line-height:1.6}
+.ios-tip{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:16px;font-size:14.5px;line-height:1.65;box-shadow:var(--shadow-sm)}
+.ios-tip b{color:var(--navy)}
+
+/* ---------- BARRA INFERIOR ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -8px 28px rgba(6,42,77,.10)}
+.bar-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:14px}
 .bar .tot{flex:0 0 auto}
-.bar .tot small{display:block;color:var(--muted);font-size:12px;font-weight:700}
-.bar .tot b{font-size:20px;color:var(--navy)}
-#sendBtn{flex:1;background:linear-gradient(180deg,var(--green),var(--green2));color:#fff;border:0;border-radius:999px;padding:16px 10px;font-size:16.5px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(22,163,74,.35);font-family:inherit}
+.bar .tot small{display:block;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+.bar .tot b{font-size:22px;color:var(--navy);letter-spacing:-.3px}
+#sendBtn{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(180deg,var(--green),var(--green2));color:#fff;border:0;border-radius:999px;padding:17px 12px;font-size:16.5px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(20,128,62,.35);font-family:inherit}
+#sendBtn svg{width:20px;height:20px;flex:0 0 auto}
 #sendBtn:disabled{background:#b9c9d6;box-shadow:none;cursor:not-allowed}
-#sendBtn:active:not(:disabled){transform:scale(.98)}
-footer{text-align:center;color:var(--muted);font-size:12.5px;padding:22px 14px 6px;line-height:1.7}
-.ios-tip{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px;font-size:14px;line-height:1.6;color:var(--ink)}
+#sendBtn:active:not(:disabled){transform:scale(.985)}
+
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:28px 16px 8px;line-height:1.8}
+footer b{color:var(--navy)}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">🧊</div>
-  <h1>ALPHA<span>LAND</span></h1>
-  <div class="tag">🏆 Pioneira no gelo de 280 ml — o Big Gelo está aqui!</div>
-  <div class="units">📍 Unidade 1 Mauá - SP &nbsp;·&nbsp; 📍 Unidade 2 Praia Grande - SP</div>
-  <button id="installBtn" type="button">📲 Instalar aplicativo</button>
+
+<header class="hero">
+  <img class="hero-bg" src="img/hero.jpg" alt="Drink azul bem gelado com gelo em bancada escura" width="1200" height="750" fetchpriority="high">
+  <div class="hero-in">
+    <img class="logo" src="icon-192.png" alt="Logo Alphaland" width="88" height="88">
+    <div class="eyebrow">Indústria de gelo</div>
+    <h1>ALPHA<span>LAND</span></h1>
+    <p class="tagline"><b>Pioneira no gelo de 280 ml.</b> O Big Gelo está aqui: monte seu pedido e finalize direto no WhatsApp.</p>
+    <div class="units">
+      <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Unidade 1 · Mauá - SP</span>
+      <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 1 1 0 5z"/></svg>Unidade 2 · Praia Grande - SP</span>
+    </div>
+    <br>
+    <button id="installBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
+      Instalar aplicativo
+    </button>
+  </div>
 </header>
 <div class="test">⚠️ Modelo de teste — valores provisórios, serão trocados pelos valores reais.</div>
 
+<div class="trust">
+  <div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V6h6v15H3z"/></svg>
+    <b>Produção própria</b><small>Indústria de gelo</small>
+  </div>
+  <div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M5 7l14 10M19 7L5 17M12 3l-2.5 2.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5"/></svg>
+    <b>Derrete mais devagar</b><small>Sem aguar o drink</small>
+  </div>
+  <div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+    <b>Mauá e Praia Grande</b><small>Duas unidades</small>
+  </div>
+</div>
+
 <main>
-  <div class="ios-tip" id="iosTip">📲 <b>Instale no seu iPhone:</b> toque no botão <b>Compartilhar</b> do Safari e depois em <b>“Adicionar à Tela de Início”</b>. O ícone da Alphaland fica na sua tela, igual a um aplicativo.</div>
+  <div class="ios-tip" id="iosTip"><b>Instale no seu iPhone:</b> toque no botão <b>Compartilhar</b> do Safari e depois em <b>“Adicionar à Tela de Início”</b>. O ícone da Alphaland fica na sua tela, igual a um aplicativo.</div>
 
-  <h2>Big Gelo saborizado 280 ml</h2>
-  <p class="sub">Mistura congelada para saborizar bebidas. Derrete mais devagar e não altera o sabor do seu drink.</p>
-  <div id="flavors"></div>
+  <div class="sec-head">
+    <div class="kicker">Big Gelo · 280 ml</div>
+    <h2>Gelo saborizado</h2>
+    <p class="sub">Mistura congelada para saborizar bebidas. Derrete mais devagar, não faz espuma e não altera o sabor do seu drink.</p>
+  </div>
+  <div class="grid" id="flavors"></div>
 
-  <h2>Gelo em cubos</h2>
-  <p class="sub">Gelo premium em cubos, produção própria.</p>
-  <div id="cubes"></div>
+  <div class="sec-head">
+    <div class="kicker">Premium</div>
+    <h2>Gelo em cubos</h2>
+    <p class="sub">Cubos cristalinos de produção própria, para drinks, festas e o seu negócio.</p>
+  </div>
+  <div class="grid" id="cubes"></div>
 
-  <h2>Seus dados</h2>
-  <p class="sub">Preencha para o pedido chegar prontinho no WhatsApp.</p>
+  <div class="sec-head">
+    <div class="kicker">Finalizar</div>
+    <h2>Seus dados</h2>
+    <p class="sub">Preencha para o pedido chegar prontinho no WhatsApp.</p>
+  </div>
   <div class="panel">
     <label>Unidade</label>
     <div class="seg" id="unitSeg">
@@ -96,8 +178,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:22px 14px 6
     </div>
     <label>Entrega ou retirada?</label>
     <div class="seg" id="modeSeg">
-      <button type="button" data-v="Entrega" class="on">🛵 Entrega</button>
-      <button type="button" data-v="Retirada">🏭 Retirada</button>
+      <button type="button" data-v="Entrega" class="on">Entrega</button>
+      <button type="button" data-v="Retirada">Retirada</button>
     </div>
     <label for="nome">Seu nome</label>
     <input id="nome" type="text" placeholder="Ex.: Maria Silva" autocomplete="name">
@@ -121,16 +203,26 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:22px 14px 6
     <textarea id="obs" rows="2" placeholder="Ex.: entregar depois das 18h"></textarea>
   </div>
 
-  <h2>Resumo do pedido</h2>
+  <div class="sec-head">
+    <div class="kicker">Conferência</div>
+    <h2>Resumo do pedido</h2>
+  </div>
   <div class="panel summary" id="summary"></div>
 </main>
 
-<footer>Alphaland — Indústria de gelo em cubos e gelo saborizado<br>@alphaland.ofc · Mauá e Praia Grande - SP</footer>
+<footer>
+  <b>Alphaland</b> — Indústria de gelo em cubos e gelo saborizado<br>
+  @alphaland.ofc · Mauá e Praia Grande - SP<br>
+  Fotos ilustrativas: Pexels
+</footer>
 
 <div class="bar">
   <div class="bar-in">
     <div class="tot"><small id="barItems">0 itens</small><b id="barTotal">R$ 0,00</b></div>
-    <button id="sendBtn" type="button" disabled>Finalizar pedido no WhatsApp</button>
+    <button id="sendBtn" type="button" disabled>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+      Finalizar pedido no WhatsApp
+    </button>
   </div>
 </div>
 
@@ -140,12 +232,12 @@ const CONFIG = {
   whatsapp: "5511959987044", // TESTE: número do Vicemar. Trocar pelo do dono.
   taxaEntrega: 10.00,        // TESTE
   produtos: [
-    {id:"coco",     grupo:"flavors", nome:"Big Gelo Água de Coco 280 ml",  desc:"Sabor água de coco",  preco:4.00, emoji:"🥥", cor:"#e0f2fe"},
-    {id:"maracuja", grupo:"flavors", nome:"Big Gelo Maracujá 280 ml",      desc:"Sabor maracujá",      preco:4.00, emoji:"💛", cor:"#fef9c3"},
-    {id:"melancia", grupo:"flavors", nome:"Big Gelo Melancia 280 ml",      desc:"Sabor melancia",      preco:4.00, emoji:"🍉", cor:"#ffe4e6"},
-    {id:"maca",     grupo:"flavors", nome:"Big Gelo Maçã Verde 280 ml",    desc:"Sabor maçã verde",    preco:4.00, emoji:"🍏", cor:"#dcfce7"},
-    {id:"morango",  grupo:"flavors", nome:"Big Gelo Morango 280 ml",       desc:"Novo sabor morango",  preco:4.00, emoji:"🍓", cor:"#fee2e2"},
-    {id:"cubos",    grupo:"cubes",   nome:"Gelo em Cubos (pacote)",        desc:"Gelo premium em cubos", preco:15.00, emoji:"🧊", cor:"#dbeafe"}
+    {id:"coco",     grupo:"flavors", nome:"Big Gelo Água de Coco 280 ml", nomeCurto:"Big Gelo Água de Coco",  desc:"Refrescante e suave, o clássico para qualquer drink.", preco:4.00, img:"img/coco.jpg",       alt:"Drink gelado de coco com gelo",            selo:"280 ml"},
+    {id:"maracuja", grupo:"flavors", nome:"Big Gelo Maracujá 280 ml", nomeCurto:"Big Gelo Maracujá",      desc:"Azedinho na medida, com a fruta de verdade no sabor.", preco:4.00, img:"img/maracuja.jpg",   alt:"Drink de maracujá com muito gelo",         selo:"280 ml"},
+    {id:"melancia", grupo:"flavors", nome:"Big Gelo Melancia 280 ml", nomeCurto:"Big Gelo Melancia",      desc:"Doce e gelado, cara de verão o ano inteiro.",          preco:4.00, img:"img/melancia.jpg",   alt:"Suco de melancia sendo servido sobre gelo", selo:"280 ml"},
+    {id:"maca",     grupo:"flavors", nome:"Big Gelo Maçã Verde 280 ml", nomeCurto:"Big Gelo Maçã Verde",    desc:"Verde, cítrico e super refrescante.",                  preco:4.00, img:"img/maca-verde.jpg", alt:"Drink de maçã verde com maçãs verdes",      selo:"280 ml"},
+    {id:"morango",  grupo:"flavors", nome:"Big Gelo Morango 280 ml", nomeCurto:"Big Gelo Morango",       desc:"O novo sabor da casa, queridinho dos drinks.",         preco:4.00, img:"img/morango.jpg",    alt:"Drink de morango cercado de gelo e morangos", selo:"Novo sabor", novo:true},
+    {id:"cubos",    grupo:"cubes",   nome:"Gelo em Cubos (pacote)", desc:"Cubos cristalinos premium, produção própria Alphaland.", preco:15.00, img:"img/cubos.jpg",    alt:"Cubos de gelo cristalinos",                 selo:"Premium"}
   ]
 };
 // ======================================================================
@@ -159,22 +251,32 @@ function renderProdutos(){
     document.getElementById(grupo).innerHTML = CONFIG.produtos
       .filter(p => p.grupo === grupo)
       .map(p => `
-      <div class="card">
-        <div class="dot" style="background:${p.cor}">${p.emoji}</div>
-        <div class="info">
-          <div class="name">${p.nome}</div>
-          <div class="desc">${p.desc}</div>
-          <div class="price">${brl(p.preco)}</div>
+      <article class="card" id="card-${p.id}">
+        <div class="card-photo">
+          <img src="${p.img}" alt="${p.alt}" width="900" height="675" loading="lazy" decoding="async">
+          <span class="badge${p.novo ? " new" : ""}">${p.selo}</span>
         </div>
-        <div class="qty">
-          <button type="button" aria-label="Diminuir" onclick="muda('${p.id}',-1)">−</button>
-          <b id="q-${p.id}">0</b>
-          <button type="button" class="plus" aria-label="Adicionar" onclick="muda('${p.id}',1)">+</button>
+        <div class="card-body">
+          <div class="name">${p.nomeCurto || p.nome}</div>
+          <p class="desc">${p.desc}</p>
+          <div class="card-foot">
+            <div class="price"><small>POR UNIDADE</small>${brl(p.preco)}</div>
+            <div class="qty">
+              <button type="button" aria-label="Diminuir ${p.nome}" onclick="muda('${p.id}',-1)">−</button>
+              <b id="q-${p.id}">0</b>
+              <button type="button" class="plus" aria-label="Adicionar ${p.nome}" onclick="muda('${p.id}',1)">+</button>
+            </div>
+          </div>
         </div>
-      </div>`).join("");
+      </article>`).join("");
   }
 }
-function muda(id,d){ qtd[id] = Math.max(0, qtd[id] + d); document.getElementById("q-"+id).textContent = qtd[id]; atualiza(); }
+function muda(id,d){
+  qtd[id] = Math.max(0, qtd[id] + d);
+  document.getElementById("q-"+id).textContent = qtd[id];
+  document.getElementById("card-"+id).classList.toggle("in-cart", qtd[id] > 0);
+  atualiza();
+}
 function itens(){ return CONFIG.produtos.filter(p => qtd[p.id] > 0); }
 function subtotal(){ return itens().reduce((s,p) => s + p.preco * qtd[p.id], 0); }
 function taxa(){ return (modo === "Entrega" && itens().length) ? CONFIG.taxaEntrega : 0; }
@@ -186,7 +288,7 @@ function atualiza(){
   document.getElementById("barTotal").textContent = brl(total());
   document.getElementById("sendBtn").disabled = n === 0;
   const box = document.getElementById("summary");
-  if (!its.length){ box.innerHTML = '<div class="empty">Nenhum item ainda. Toque no <b>+</b> para adicionar gelo ao pedido. 🧊</div>'; return; }
+  if (!its.length){ box.innerHTML = '<div class="empty">Nenhum item ainda.<br>Toque no <b>+</b> de um sabor para começar o pedido.</div>'; return; }
   box.innerHTML =
     its.map(p => `<div class="row"><span>${qtd[p.id]}x ${p.nome}</span><span>${brl(p.preco*qtd[p.id])}</span></div>`).join("") +
     `<div class="row"><span>Subtotal</span><span>${brl(subtotal())}</span></div>` +
@@ -227,7 +329,7 @@ document.getElementById("sendBtn").addEventListener("click", () => {
   if (modo === "Entrega" && !endereco){ alert("Preencha o endereço de entrega."); document.getElementById("endereco").focus(); return; }
 
   const linhas = [
-    "🧊 *NOVO PEDIDO — ALPHALAND*",
+    "*NOVO PEDIDO — ALPHALAND*",
     "",
     "*Itens:*",
     ...itens().map(p => `• ${qtd[p.id]}x ${p.nome} — ${brl(p.preco*qtd[p.id])}`),
@@ -252,7 +354,7 @@ document.getElementById("sendBtn").addEventListener("click", () => {
 let deferredPrompt = null;
 const installBtn = document.getElementById("installBtn");
 window.addEventListener("beforeinstallprompt", e => {
-  e.preventDefault(); deferredPrompt = e; installBtn.style.display = "block";
+  e.preventDefault(); deferredPrompt = e; installBtn.style.display = "inline-flex";
 });
 installBtn.addEventListener("click", async () => {
   if (!deferredPrompt) return;

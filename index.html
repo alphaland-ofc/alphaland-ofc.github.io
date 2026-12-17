@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alphaland — Pedidos de Gelo</title>
+<meta name="description" content="Peça Big Gelo saborizado 280 ml e gelo em cubos da Alphaland. Monte seu pedido e finalize no WhatsApp.">
+<meta name="theme-color" content="#062a4d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Alphaland">
+<style>
+:root{--navy:#062a4d;--navy2:#0a3d6b;--ice:#38bdf8;--ice2:#bae6fd;--white:#fff;--ink:#0f2438;--muted:#5b7186;--line:#dbe9f5;--green:#22c55e;--green2:#16a34a;--amber:#f59e0b;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#eaf4fc;color:var(--ink);padding-bottom:110px}
+header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,#0e5a8a 100%);color:#fff;padding:28px 18px 22px;text-align:center;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -40px -70px -40px;height:120px;background:radial-gradient(ellipse at center,rgba(56,189,248,.45),transparent 70%)}
+.logo{width:92px;height:92px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(180deg,#0b4a7d,#062a4d);border:3px solid var(--ice2);display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;z-index:1;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:34px;letter-spacing:3px;font-weight:900;position:relative;z-index:1}
+h1 span{color:var(--ice)}
+.tag{margin-top:4px;font-size:15px;color:var(--ice2);position:relative;z-index:1}
+.units{margin-top:10px;font-size:13px;color:#dbeafe;position:relative;z-index:1}
+#installBtn{display:none;margin:16px auto 0;position:relative;z-index:1;background:var(--amber);color:#1c1206;border:0;border-radius:999px;padding:13px 26px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#installBtn:active{transform:scale(.98)}
+.test{background:#fff7e6;border-bottom:2px dashed var(--amber);color:#8a5a00;text-align:center;font-size:13px;font-weight:700;padding:9px 14px}
+main{max-width:560px;margin:0 auto;padding:18px 14px 0}
+h2{font-size:19px;margin:20px 4px 4px;color:var(--navy)}
+.sub{font-size:13.5px;color:var(--muted);margin:0 4px 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:13px;box-shadow:0 3px 12px rgba(6,42,77,.06)}
+.dot{width:52px;height:52px;border-radius:14px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;font-size:27px}
+.info{flex:1;min-width:0}
+.name{font-weight:800;font-size:16.5px}
+.desc{font-size:13px;color:var(--muted);margin-top:1px}
+.price{font-weight:900;color:var(--navy2);margin-top:4px;font-size:15.5px}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ice);background:#fff;color:var(--navy2);font-size:22px;font-weight:900;cursor:pointer;line-height:1}
+.qty button.plus{background:var(--ice);color:#fff}
+.qty button:active{transform:scale(.93)}
+.qty b{min-width:26px;text-align:center;font-size:17px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 3px 12px rgba(6,42,77,.06)}
+label{display:block;font-size:13.5px;font-weight:800;color:var(--navy);margin:14px 0 6px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:#f8fcff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ice);border-color:var(--ice)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:13px 6px;border-radius:12px;border:1.5px solid var(--line);background:#f8fcff;font-size:15px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit}
+.seg button.on{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.summary{font-size:15px;line-height:1.9}
+.summary .row{display:flex;justify-content:space-between}
+.summary .total{font-size:19px;font-weight:900;color:var(--navy);border-top:1.5px dashed var(--line);margin-top:6px;padding-top:8px}
+.empty{color:var(--muted);font-size:14.5px;text-align:center;padding:8px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:10}
+.bar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .tot{flex:0 0 auto}
+.bar .tot small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.bar .tot b{font-size:20px;color:var(--navy)}
+#sendBtn{flex:1;background:linear-gradient(180deg,var(--green),var(--green2));color:#fff;border:0;border-radius:999px;padding:16px 10px;font-size:16.5px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(22,163,74,.35);font-family:inherit}
+#sendBtn:disabled{background:#b9c9d6;box-shadow:none;cursor:not-allowed}
+#sendBtn:active:not(:disabled){transform:scale(.98)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:22px 14px 6px;line-height:1.7}
+.ios-tip{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px;font-size:14px;line-height:1.6;color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🧊</div>
+  <h1>ALPHA<span>LAND</span></h1>
+  <div class="tag">🏆 Pioneira no gelo de 280 ml — o Big Gelo está aqui!</div>
+  <div class="units">📍 Unidade 1 Mauá - SP &nbsp;·&nbsp; 📍 Unidade 2 Praia Grande - SP</div>
+  <button id="installBtn" type="button">📲 Instalar aplicativo</button>
+</header>
+<div class="test">⚠️ Modelo de teste — valores provisórios, serão trocados pelos valores reais.</div>
+
+<main>
+  <div class="ios-tip" id="iosTip">📲 <b>Instale no seu iPhone:</b> toque no botão <b>Compartilhar</b> do Safari e depois em <b>“Adicionar à Tela de Início”</b>. O ícone da Alphaland fica na sua tela, igual a um aplicativo.</div>
+
+  <h2>Big Gelo saborizado 280 ml</h2>
+  <p class="sub">Mistura congelada para saborizar bebidas. Derrete mais devagar e não altera o sabor do seu drink.</p>
+  <div id="flavors"></div>
+
+  <h2>Gelo em cubos</h2>
+  <p class="sub">Gelo premium em cubos, produção própria.</p>
+  <div id="cubes"></div>
+
+  <h2>Seus dados</h2>
+  <p class="sub">Preencha para o pedido chegar prontinho no WhatsApp.</p>
+  <div class="panel">
+    <label>Unidade</label>
+    <div class="seg" id="unitSeg">
+      <button type="button" data-v="Mauá" class="on">Mauá</button>
+      <button type="button" data-v="Praia Grande">Praia Grande</button>
+    </div>
+    <label>Entrega ou retirada?</label>
+    <div class="seg" id="modeSeg">
+      <button type="button" data-v="Entrega" class="on">🛵 Entrega</button>
+      <button type="button" data-v="Retirada">🏭 Retirada</button>
+    </div>
+    <label for="nome">Seu nome</label>
+    <input id="nome" type="text" placeholder="Ex.: Maria Silva" autocomplete="name">
+    <label for="fone">Seu WhatsApp</label>
+    <input id="fone" type="tel" placeholder="(11) 99999-9999" autocomplete="tel" inputmode="tel">
+    <div id="addrWrap">
+      <label for="endereco">Endereço de entrega</label>
+      <input id="endereco" type="text" placeholder="Rua, número, bairro, cidade" autocomplete="street-address">
+    </div>
+    <label for="pagamento">Pagamento na entrega</label>
+    <select id="pagamento">
+      <option>Pix</option>
+      <option>Dinheiro</option>
+      <option>Cartão</option>
+    </select>
+    <div id="trocoWrap" style="display:none">
+      <label for="troco">Troco para quanto?</label>
+      <input id="troco" type="text" placeholder="Ex.: R$ 100,00" inputmode="decimal">
+    </div>
+    <label for="obs">Observação (opcional)</label>
+    <textarea id="obs" rows="2" placeholder="Ex.: entregar depois das 18h"></textarea>
+  </div>
+
+  <h2>Resumo do pedido</h2>
+  <div class="panel summary" id="summary"></div>
+</main>
+
+<footer>Alphaland — Indústria de gelo em cubos e gelo saborizado<br>@alphaland.ofc · Mauá e Praia Grande - SP</footer>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="tot"><small id="barItems">0 itens</small><b id="barTotal">R$ 0,00</b></div>
+    <button id="sendBtn" type="button" disabled>Finalizar pedido no WhatsApp</button>
+  </div>
+</div>
+
+<script>
+// ===== CONFIGURAÇÃO — trocar pelos valores reais e WhatsApp do dono =====
+const CONFIG = {
+  whatsapp: "5511959987044", // TESTE: número do Vicemar. Trocar pelo do dono.
+  taxaEntrega: 10.00,        // TESTE
+  produtos: [
+    {id:"coco",     grupo:"flavors", nome:"Big Gelo Água de Coco 280 ml",  desc:"Sabor água de coco",  preco:4.00, emoji:"🥥", cor:"#e0f2fe"},
+    {id:"maracuja", grupo:"flavors", nome:"Big Gelo Maracujá 280 ml",      desc:"Sabor maracujá",      preco:4.00, emoji:"💛", cor:"#fef9c3"},
+    {id:"melancia", grupo:"flavors", nome:"Big Gelo Melancia 280 ml",      desc:"Sabor melancia",      preco:4.00, emoji:"🍉", cor:"#ffe4e6"},
+    {id:"maca",     grupo:"flavors", nome:"Big Gelo Maçã Verde 280 ml",    desc:"Sabor maçã verde",    preco:4.00, emoji:"🍏", cor:"#dcfce7"},
+    {id:"morango",  grupo:"flavors", nome:"Big Gelo Morango 280 ml",       desc:"Novo sabor morango",  preco:4.00, emoji:"🍓", cor:"#fee2e2"},
+    {id:"cubos",    grupo:"cubes",   nome:"Gelo em Cubos (pacote)",        desc:"Gelo premium em cubos", preco:15.00, emoji:"🧊", cor:"#dbeafe"}
+  ]
+};
+// ======================================================================
+
+const qtd = {}; CONFIG.produtos.forEach(p => qtd[p.id] = 0);
+let unidade = "Mauá", modo = "Entrega";
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+function renderProdutos(){
+  for (const grupo of ["flavors","cubes"]){
+    document.getElementById(grupo).innerHTML = CONFIG.produtos
+      .filter(p => p.grupo === grupo)
+      .map(p => `
+      <div class="card">
+        <div class="dot" style="background:${p.cor}">${p.emoji}</div>
+        <div class="info">
+          <div class="name">${p.nome}</div>
+          <div class="desc">${p.desc}</div>
+          <div class="price">${brl(p.preco)}</div>
+        </div>
+        <div class="qty">
+          <button type="button" aria-label="Diminuir" onclick="muda('${p.id}',-1)">−</button>
+          <b id="q-${p.id}">0</b>
+          <button type="button" class="plus" aria-label="Adicionar" onclick="muda('${p.id}',1)">+</button>
+        </div>
+      </div>`).join("");
+  }
+}
+function muda(id,d){ qtd[id] = Math.max(0, qtd[id] + d); document.getElementById("q-"+id).textContent = qtd[id]; atualiza(); }
+function itens(){ return CONFIG.produtos.filter(p => qtd[p.id] > 0); }
+function subtotal(){ return itens().reduce((s,p) => s + p.preco * qtd[p.id], 0); }
+function taxa(){ return (modo === "Entrega" && itens().length) ? CONFIG.taxaEntrega : 0; }
+function total(){ return subtotal() + taxa(); }
+
+function atualiza(){
+  const its = itens(), n = its.reduce((s,p) => s + qtd[p.id], 0);
+  document.getElementById("barItems").textContent = n + (n === 1 ? " item" : " itens");
+  document.getElementById("barTotal").textContent = brl(total());
+  document.getElementById("sendBtn").disabled = n === 0;
+  const box = document.getElementById("summary");
+  if (!its.length){ box.innerHTML = '<div class="empty">Nenhum item ainda. Toque no <b>+</b> para adicionar gelo ao pedido. 🧊</div>'; return; }
+  box.innerHTML =
+    its.map(p => `<div class="row"><span>${qtd[p.id]}x ${p.nome}</span><span>${brl(p.preco*qtd[p.id])}</span></div>`).join("") +
+    `<div class="row"><span>Subtotal</span><span>${brl(subtotal())}</span></div>` +
+    `<div class="row"><span>${modo === "Entrega" ? "Taxa de entrega" : "Retirada"}</span><span>${modo === "Entrega" ? brl(taxa()) : "Grátis"}</span></div>` +
+    `<div class="row total"><span>Total</span><span>${brl(total())}</span></div>`;
+}
+
+function seg(id, fn){
+  const el = document.getElementById(id);
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    el.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); fn(b.dataset.v);
+  });
+}
+seg("unitSeg", v => unidade = v);
+seg("modeSeg", v => { modo = v; document.getElementById("addrWrap").style.display = v === "Entrega" ? "" : "none"; atualiza(); });
+document.getElementById("pagamento").addEventListener("change", e => {
+  document.getElementById("trocoWrap").style.display = e.target.value === "Dinheiro" ? "" : "none";
+});
+document.getElementById("fone").addEventListener("input", e => {
+  let d = e.target.value.replace(/\D/g,"").slice(0,11);
+  if (d.length > 6) d = `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+  else if (d.length > 2) d = `(${d.slice(0,2)}) ${d.slice(2)}`;
+  else if (d.length) d = `(${d}`;
+  e.target.value = d;
+});
+
+document.getElementById("sendBtn").addEventListener("click", () => {
+  const nome = document.getElementById("nome").value.trim();
+  const fone = document.getElementById("fone").value.trim();
+  const endereco = document.getElementById("endereco").value.trim();
+  const pagamento = document.getElementById("pagamento").value;
+  const troco = document.getElementById("troco").value.trim();
+  const obs = document.getElementById("obs").value.trim();
+  if (!nome){ alert("Preencha seu nome para finalizar o pedido."); document.getElementById("nome").focus(); return; }
+  if (fone.replace(/\D/g,"").length < 10){ alert("Preencha seu WhatsApp com DDD."); document.getElementById("fone").focus(); return; }
+  if (modo === "Entrega" && !endereco){ alert("Preencha o endereço de entrega."); document.getElementById("endereco").focus(); return; }
+
+  const linhas = [
+    "🧊 *NOVO PEDIDO — ALPHALAND*",
+    "",
+    "*Itens:*",
+    ...itens().map(p => `• ${qtd[p.id]}x ${p.nome} — ${brl(p.preco*qtd[p.id])}`),
+    "",
+    `Subtotal: ${brl(subtotal())}`,
+    modo === "Entrega" ? `Entrega: ${brl(taxa())}` : "Retirada: Grátis",
+    `*Total: ${brl(total())}*`,
+    "",
+    `Unidade: ${unidade}`,
+    `Entrega ou retirada: ${modo}`,
+    `Nome: ${nome}`,
+    `WhatsApp do cliente: ${fone}`
+  ];
+  if (modo === "Entrega") linhas.push(`Endereço: ${endereco}`);
+  linhas.push(`Pagamento: ${pagamento}` + (pagamento === "Dinheiro" && troco ? ` (troco para ${troco})` : ""));
+  if (obs) linhas.push(`Observação: ${obs}`);
+
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank");
+});
+
+// ===== Instalar aplicativo (PWA) =====
+let deferredPrompt = null;
+const installBtn = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); deferredPrompt = e; installBtn.style.display = "block";
+});
+installBtn.addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null; installBtn.style.display = "none";
+});
+window.addEventListener("appinstalled", () => installBtn.style.display = "none");
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if (isIOS && !standalone) document.getElementById("iosTip").style.display = "block";
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+renderProdutos(); atualiza();
+</script>
+</body>
+</html>

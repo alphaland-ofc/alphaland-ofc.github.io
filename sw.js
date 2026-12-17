@@ -1,4 +1,4 @@
-const CACHE = "alphaland-v2";
+const CACHE = "alphaland-v3";
 const FILES = [
   "./", "index.html", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png",
